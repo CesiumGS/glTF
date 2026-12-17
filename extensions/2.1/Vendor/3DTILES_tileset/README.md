@@ -446,7 +446,10 @@ A tileset may use a 2D spatial tiling scheme similar to raster and vector tiling
 
 ### Coordinate Reference System (CRS)
 
-A tileset may be defined in either a **global** or **local** coordinate system. A tileset is defined in a **global** coordinate system if it uses either the `EXT_geospatial_crs` or `EXT_georeference` extensions to specify the global coordinate system of the tileset. Tilesets not using these extensions are defined in a **local** coordinate system.
+A tileset may be defined in either a **global** or **local** coordinate system. A tileset is defined in a **global** coordinate system if it uses either the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) or [EXT_georeference](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extensions to specify the global coordinate system of the tileset. Tilesets not using these extensions are defined in a **local** coordinate system.
+
+> [!NOTE]
+> 3D Tiles only allows local and geocentric (planetocentric) coordinate reference systems. Other coordinate reference system types, such as geographic and projected coordinate reference systems, are not allowed as they often require dedicated coordinate transformation libraries and ancillary data, such as grid shift files, in order to be rendered in 3D globe engines.
 
 A tileset defined in a local coordinate system follows the standard glTF coordinate system conventions: right-handed, +Y up, and linear units in meters. It **MUST NOT** use the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) or [EXT_georeference](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extensions.
 
@@ -457,9 +460,18 @@ A tileset defined in a global coordinate system differs from the standard glTF c
 
 Tilesets defined in a global coordinate system **MUST** use either the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension or the [EXT_georeference](https://github.com/CesiumGS/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension. These extensions provide mechanisms for defining the coordinate system that is used for the tileset.
 
-The [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension enables a tileset to specify its coordinate reference system. Tilesets using [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) **MUST** specify the coordinate systems using either the [EXT_geospatial_crs_wkid](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkid/README.md) or [EXT_geospatial_crs_wkt2](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkt2/README.md) extensions. [EXT_geospatial_crs_wkid](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkid/README.md) allows specifying the coordinate system using a Well-Known ID such as an EPSG code. [EXT_geospatial_crs_wkt2](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkt2/README.md) allows specifying the coordinate system using a Well-Known Text version 2 string.
+> [!TODO]
+> DIAGRAM WILL GO HERE
 
-The [EXT_georeference](https://github.com/CesiumGS/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension enables positioning of a tileset via a provided `longitude`, `latitude`, and `height`. WGS84 ([EPSG:4979](https://epsg.org/crs_4979/WGS-84.html)) is the default coordinate reference system when using this extension, but the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension **MAY** be used to specify a different coordinate reference system.
+ Tilesets using [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) **MUST** specify the coordinate systems using either the [EXT_geospatial_crs_wkid](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkid/README.md) or [EXT_geospatial_crs_wkt2](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkt2/README.md) extensions. These extensions are used to specify the format of the coordinate system identifier.
+
+| Extension | Use |
+| --- | --- |
+| [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) | Specifies a **global** tileset's coordinate reference system. |
+| [EXT_geospatial_crs_wkid](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkid/README.md) | Used with `EXT_geospatial_crs` to specify a coordinate reference system using a Well-Known ID. |
+| [EXT_geospatial_crs_wkt2](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkt2/README.md) | Used with `EXT_geospatial_crs` to specify a coordinate reference system using a Well-Known Text version 2 string. |
+
+The [EXT_georeference](https://github.com/CesiumGS/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension enables global positioning of a tileset using the glTF local coordinate system. WGS84 ([EPSG:4979](https://epsg.org/crs_4979/WGS-84.html)) is the default coordinate reference system when using this extension, but the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension **MAY** be used to specify a different coordinate reference system. A provided `latitude`, `longitude`, and `height` is used to calculate transform to properly position the tileset on the globe.
 
 > ![](./figures/ecef.png)
 >
@@ -485,9 +497,6 @@ The example below shows a tileset using [EPSG 4978](https://epsg.org/crs_4978/WG
   }
 }
 ```
-
-> [!NOTE]
-> 3D Tiles only allows local and geocentric (planetocentric) coordinate reference systems. Other coordinate reference system types, such as geographic and projected coordinate reference systems, are not allowed as they often require dedicated coordinate transformation libraries and ancillary data, such as grid shift files, in order to be rendered in 3D globe engines.
 
 Tilesets may reference [external tilesets](#external-tilesets) in different coordinate systems. For example, a tileset could start in a geocentric coordinate reference system and then transition to a local engineering reference frame for higher precision.
 
