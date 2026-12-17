@@ -460,9 +460,6 @@ A tileset defined in a global coordinate system differs from the standard glTF c
 
 Tilesets defined in a global coordinate system **MUST** use either the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension or the [EXT_georeference](https://github.com/CesiumGS/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension. These extensions provide mechanisms for defining the coordinate system that is used for the tileset.
 
-> [!TODO]
-> DIAGRAM WILL GO HERE
-
  Tilesets using [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) **MUST** specify the coordinate systems using either the [EXT_geospatial_crs_wkid](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkid/README.md) or [EXT_geospatial_crs_wkt2](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs_wkt2/README.md) extensions. These extensions are used to specify the format of the coordinate system identifier.
 
 | Extension | Use |
