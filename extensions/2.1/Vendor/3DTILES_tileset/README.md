@@ -463,7 +463,7 @@ Tilesets defined in a global coordinate system **MUST** use either the [EXT_geos
 
 
 
- Tilesets using [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) **MUST** specify the coordinate reference system identifier using either of the following extensions:
+Tilesets using [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) **MUST** specify the coordinate reference system identifier using either of the following extensions:
 
 | Extension | Use |
 | --- | --- |
