@@ -24,7 +24,7 @@
         "tileAttributes": {
             "type": "object",
             "description": "A dictionary mapping tile attribute semantics to accessor indices.",
-            "gltf_detailedDescription": "A plain JSON object, where each key corresponds to a tile attribute semantic and each value is the index of the accessor containing attribute's data. Attribute values only exists for available tiles and are ordered by increasing tile index.",
+            "gltf_detailedDescription": "A plain JSON object, where each key corresponds to a tile attribute semantic and each value is the index of the accessor containing attribute's data. Attribute values only exist for available tiles and are ordered by increasing tile index.",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "glTFid.schema.json"
@@ -33,7 +33,7 @@
         "contentAttributes": {
             "type": "object",
             "description": "A dictionary mapping content attribute semantics to accessor indices.",
-            "gltf_detailedDescription": "A plain JSON object, where each key corresponds to a content attribute semantic and each value is the index of the accessor containing attribute's data. Attribute values only exists for available contents and are ordered by increasing tile index.",
+            "gltf_detailedDescription": "A plain JSON object, where each key corresponds to a content attribute semantic and each value is the index of the accessor containing attribute's data. Attribute values only exist for available contents and are ordered by increasing tile index.",
             "minProperties": 1,
             "additionalProperties": {
                 "$ref": "glTFid.schema.json"
