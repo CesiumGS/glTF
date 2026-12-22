@@ -186,7 +186,7 @@ The following restrictions apply:
 
 For `ENUM` properties, the enumeration's `name` is used instead of its integer value.
 
-The resolved URI must be a valid [URI](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#uris), e.g. string property values cannot have spaces or other restricted characters.
+The resolved URI must be a valid [URI](https://github.com/KhronosGroup/glTF/blob/draft-2.1/specification/2.1/Specification.adoc#28-uris), e.g. string property values cannot have spaces or other restricted characters.
 
 ## Subtrees
 
@@ -326,9 +326,9 @@ interleaveBits(0b111, 0b000, 0b111) = 0b101101101
 
 |Availability Type | Length (bits) | Description|
 |---|---|---|
-|Tile availability|`+(N^subtreeLevels - 1)/(N - 1)+`|Total number of nodes in the subtree|
-|Content availability|`+(N^subtreeLevels - 1)/(N - 1)+`|Since there is at most one content per tile, this is the same length as tile availability|
-|Child subtree availability|`+(N^subtreeLevels - 1)/(N - 1)+`|Number of nodes one level deeper than the deepest level of the subtree|
+|Tile availability|`(N^subtreeLevels - 1)/(N - 1)`|Total number of nodes in the subtree|
+|Content availability|`(N^subtreeLevels - 1)/(N - 1)`|Since there is at most one content per tile, this is the same length as tile availability|
+|Child subtree availability|`N^subtreeLevels`|Number of nodes one level deeper than the deepest level of the subtree|
 
 Where `N` is 4 for quadtrees and 8 for octrees.
 
@@ -346,7 +346,7 @@ Given the `(level, mortonIndex)` of a tile relative to the subtree root, the ind
 
 |Quantity | Formula | Description|
 |---|---|---|
-|`levelOffset`|`+(N^level - 1) / (N - 1)+`|This is the number of nodes at levels `+1, 2, ... (level - 1)+`|
+|`levelOffset`|`(N^level - 1) / (N - 1)`|This is the number of nodes at levels `1, 2, ... (level - 1)`|
 |`tileAvailabilityIndex`|`levelOffset + mortonIndex`|The index into the buffer view is the offset for the tile's level plus the morton index for the tile|
 
 Where `N` is 4 for quadtrees and 8 for octrees.
@@ -404,8 +404,8 @@ The coordinates of a parent or child tile can also be computed with bitwise oper
 ```js
 childTile.level = parentTile.level + 1
 childTile.mortonIndex = concatBits(parentTile.mortonIndex, childIndex)
-childTile.axis0 = concatBits(parentTile.axis0, childAxis0)
-childTile.forward = concatBits(parentTile.axis1, childAxis1)
+childTile.right = concatBits(parentTile.right, childRight)
+childTile.forward = concatBits(parentTile.forward, childForward)
 
 // Octrees only
 childTile.up = concatBits(parentTile.up, childUp)
@@ -414,7 +414,7 @@ childTile.up = concatBits(parentTile.up, childUp)
 Where:
 
 - `childIndex` is an integer in the range `[0, N)` that is the index of the child tile relative to the parent.
-- `childAxis0`, `childAxis1`, and `childAxis2` are single bits that represent which half of the parent's bounding volume the child is in in each direction.
+- `childRight`, `childForward`, and `childUp` are single bits that represent which half of the parent's bounding volume the child is in each direction.
 
 > ![](./figures/parent-and-child-coordinates.png)
 >
