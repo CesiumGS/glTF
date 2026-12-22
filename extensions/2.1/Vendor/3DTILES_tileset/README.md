@@ -205,7 +205,7 @@ The following example shows the root tile from before:
     "shape": 0
   },
   "externalAsset": 0,
-  "children": [1],
+  "children": [1]
 }
 ```
 
@@ -249,7 +249,7 @@ The following example shows the root tile from before with a `content` object.
     "shape": 0
   },
   "externalAsset": 0,
-  "children": [1],
+  "children": [1]
 }
 ```
 
@@ -412,11 +412,11 @@ The following example shows a bounding sphere.
 
 A tile may define a local space transform using the `matrix` or `translation`, `rotation`, `scale` glTF node properties.
 
-The transformation from each tile's local coordinate system to the tileset's global coordinate system is computed by a top-down traversal of the tileset and by post-multiplying a child's transform with its parent's transform, as covered in [glTF Transformations](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#transformations).
+The transformation from each tile's local coordinate system to the tileset's global coordinate system is computed by a top-down traversal of the tileset and by post-multiplying a child's transform with its parent's transform, as covered in [glTF Transformations](https://github.com/KhronosGroup/glTF/blob/draft-2.1/specification/2.1/Specification.adoc#transformations).
 
 The transform applies to the tile's bounding volume, content (if present), and content bounding volume (if present).
 
-The transform does not apply to `geometricError`—i.e., the scale defined by `transform` does not scale the geometric error—the geometric error is always defined in meters.
+The transform does not apply to `geometricError`—i.e., the scale defined by the transform does not scale the geometric error—the geometric error is always defined in meters.
 
 Certain bounding volume types, such as `3DTILES_shape_ellipsoid_region` and `3DTILES_shape_s2`, are defined in a geospatial coordinate system and cannot be reasonably transformed. In such cases, the transform does not apply to these bounding volumes. Additionally, the transform does not apply to `3DTILES_horizon_occlusion_point`.
 
@@ -459,9 +459,7 @@ A tileset defined in a **global** coordinate system differs from the standard gl
 >
 > An illustration of [EPSG 4978](https://epsg.org/crs_4978/WGS-84.html), an Earth-centered, Earth-fixed (ECEF) geocentric coordinate reference system. It defines 0,0,0 as the center of mass on Earth, where +Z extends through true north (i.e. the geodetic North Pole) and +X intersects the sphere of the Earth at 0° latitude (the equator) and 0° longitude (the prime meridian which passes through Greenwich). As a result, no discrete "Up" vector exists relative to a ground plane.
 
-Tilesets defined in a global coordinate system **MUST** use either the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension or the [EXT_georeference](https://github.com/CesiumGS/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension. These extensions provide mechanisms for defining the coordinate system that is used for the tileset.
-
-
+Tilesets defined in a global coordinate system **MUST** use either the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension or the [EXT_georeference](https://github.com/CesiumGS/glTF/blob/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension. These extensions provide mechanisms for defining the coordinate system that is used for the tileset.
 
 Tilesets using [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) **MUST** specify the coordinate reference system identifier using either of the following extensions:
 
@@ -494,7 +492,7 @@ The example below shows a tileset using [EPSG 4978](https://epsg.org/crs_4978/WG
 }
 ```
 
-The [EXT_georeference](https://github.com/CesiumGS/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension enables global positioning of a tileset using the glTF local coordinate system with a provided `latitude`, `longitude`, and `height`. [WGS 84 (EPSG:4979)](https://epsg.org/crs_4979/WGS-84.html)) is the default coordinate reference system when using this extension, but the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension **MAY** be used to specify a different coordinate reference system.
+The [EXT_georeference](https://github.com/CesiumGS/gltf/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md) extension enables global positioning of a tileset using the glTF local coordinate system with a provided `latitude`, `longitude`, and `height`. [WGS 84 (EPSG:4979)](https://epsg.org/crs_4979/WGS-84.html) is the default coordinate reference system when using this extension, but the [EXT_geospatial_crs](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_geospatial_crs/README.md) extension **MAY** be used to specify a different coordinate reference system.
 
 The example below shows a tileset using [EXT_georeference](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/EXT_georeference/README.md).
 
