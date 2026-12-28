@@ -9,6 +9,7 @@ SPDX-License-Identifier: CC-BY-4.0
 ## Contributors
 
 - Sean Lilley, Cesium
+- Adam Morris, Cesium
 
 ## Status
 
@@ -136,7 +137,7 @@ So together the tile coordinates for `box` are `(level, right, forward, up)`
 
 > ![](./figures/box-coordinates.png)
 >
-> Coordinates of an octree node with a bounding box and it's child nodes
+> Coordinates of an octree node with a bounding box and its child nodes
 
 For other bounding volumes see:
 
@@ -160,7 +161,7 @@ Tile and content [properties](#properties) may also be used as template variable
 
 ```json
 "3DTILES_implicit_tiling": {
-  "contentUri": "content/{level}/{tileId}/{timestamp}.glb",
+  "contentUri": "content/{level}/{tileId}/{timestamp}.glb"
 }
 ```
 
@@ -176,7 +177,7 @@ In case of name collisions, the following precedence order is used (from highest
 
 For example, if the content and tile both have a `level` property, the content property value is used. The implicit tile coordinate level is not used.
 
-Template variables are substituted with property values stores in the [subtree](#subtrees). The fully resolved values are used, i.e. after [`noData`/`default` substitution](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#required-properties-no-data-values-and-default-values) and [`normalized`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#normalized-values) and [`offset` and `scale`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#offset-and-scale) transformations have been applied.
+Template variables are substituted with property values stored in the [subtree](#subtrees). The fully resolved values are used, i.e. after [`noData`/`default` substitution](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#required-properties-no-data-values-and-default-values) and [`normalized`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#normalized-values) and [`offset` and `scale`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#offset-and-scale) transformations have been applied.
 
 The following restrictions apply:
 
@@ -186,7 +187,7 @@ The following restrictions apply:
 
 For `ENUM` properties, the enumeration's `name` is used instead of its integer value.
 
-The resolved URI must be a valid [URI](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#uris), e.g. string property values cannot have spaces or other restricted characters.
+The resolved URI must be a valid [URI](https://github.com/KhronosGroup/glTF/blob/draft-2.1/specification/2.1/Specification.adoc#uris), e.g. string property values cannot have spaces or other restricted characters.
 
 ## Subtrees
 
@@ -326,9 +327,9 @@ interleaveBits(0b111, 0b000, 0b111) = 0b101101101
 
 |Availability Type | Length (bits) | Description|
 |---|---|---|
-|Tile availability|`+(N^subtreeLevels - 1)/(N - 1)+`|Total number of nodes in the subtree|
-|Content availability|`+(N^subtreeLevels - 1)/(N - 1)+`|Since there is at most one content per tile, this is the same length as tile availability|
-|Child subtree availability|`+(N^subtreeLevels - 1)/(N - 1)+`|Number of nodes one level deeper than the deepest level of the subtree|
+|Tile availability|`(N^subtreeLevels - 1)/(N - 1)`|Total number of nodes in the subtree|
+|Content availability|`(N^subtreeLevels - 1)/(N - 1)`|Since there is at most one content per tile, this is the same length as tile availability|
+|Child subtree availability|`N^subtreeLevels`|Number of nodes one level deeper than the deepest level of the subtree|
 
 Where `N` is 4 for quadtrees and 8 for octrees.
 
@@ -346,7 +347,7 @@ Given the `(level, mortonIndex)` of a tile relative to the subtree root, the ind
 
 |Quantity | Formula | Description|
 |---|---|---|
-|`levelOffset`|`+(N^level - 1) / (N - 1)+`|This is the number of nodes at levels `+1, 2, ... (level - 1)+`|
+|`levelOffset`|`(N^level - 1) / (N - 1)`|This is the number of nodes at levels `1, 2, ... (level - 1)`|
 |`tileAvailabilityIndex`|`levelOffset + mortonIndex`|The index into the buffer view is the offset for the tile's level plus the morton index for the tile|
 
 Where `N` is 4 for quadtrees and 8 for octrees.
@@ -404,8 +405,8 @@ The coordinates of a parent or child tile can also be computed with bitwise oper
 ```js
 childTile.level = parentTile.level + 1
 childTile.mortonIndex = concatBits(parentTile.mortonIndex, childIndex)
-childTile.axis0 = concatBits(parentTile.axis0, childAxis0)
-childTile.forward = concatBits(parentTile.axis1, childAxis1)
+childTile.right = concatBits(parentTile.right, childRight)
+childTile.forward = concatBits(parentTile.forward, childForward)
 
 // Octrees only
 childTile.up = concatBits(parentTile.up, childUp)
@@ -414,7 +415,7 @@ childTile.up = concatBits(parentTile.up, childUp)
 Where:
 
 - `childIndex` is an integer in the range `[0, N)` that is the index of the child tile relative to the parent.
-- `childAxis0`, `childAxis1`, and `childAxis2` are single bits that represent which half of the parent's bounding volume the child is in in each direction.
+- `childRight`, `childForward`, and `childUp` are single bits that represent which half of the parent's bounding volume the child is in each direction.
 
 > ![](./figures/parent-and-child-coordinates.png)
 >
