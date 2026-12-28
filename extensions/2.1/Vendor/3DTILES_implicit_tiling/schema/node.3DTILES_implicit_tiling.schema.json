@@ -14,7 +14,7 @@
         "subtreeUri": {
             "type": "string",
             "description": "Template URI for locating subtree files.",
-            "gltf_detailedDescription": "A template URI pointing to subtree files. It contains placeholders `{level}`, `{right}`, `{forward}`, and optionally `{up}` (for OCTREE subdivision scheme) that are substituted with a subtree's coordinate to resolve the actual file. Example: `subtrees/{level}/{right}/{forward}.glb`."
+            "gltf_detailedDescription": "A template URI pointing to subtree files. It contains placeholders `{level}`, `{right}`, `{forward}`, and optionally `{up}` (for OCTREE subdivision scheme) that are substituted with a subtree's coordinate to resolve the actual file. Example: `subtrees/{level}/{right}/{forward}.subtree.glb`."
         },
         "subdivisionScheme": {
             "description": "Either QUADTREE or OCTREE. See Subdivision scheme.",
@@ -43,10 +43,5 @@
             "description": "How many levels there are in each subtree."
         }
     },
-    "required": [
-        "subtreeUri",
-        "subdivisionScheme",
-        "availableLevels",
-        "subtreeLevels"
-    ]
+    "required": [ "subtreeUri", "subdivisionScheme", "availableLevels", "subtreeLevels" ]
 }

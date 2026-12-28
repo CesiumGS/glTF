@@ -137,7 +137,7 @@ So together the tile coordinates for `box` are `(level, right, forward, up)`
 
 > ![](./figures/box-coordinates.png)
 >
-> Coordinates of an octree node with a bounding box and it's child nodes
+> Coordinates of an octree node with a bounding box and its child nodes
 
 For other bounding volumes see:
 
@@ -161,7 +161,7 @@ Tile and content [properties](#properties) may also be used as template variable
 
 ```json
 "3DTILES_implicit_tiling": {
-  "contentUri": "content/{level}/{tileId}/{timestamp}.glb",
+  "contentUri": "content/{level}/{tileId}/{timestamp}.glb"
 }
 ```
 
@@ -177,7 +177,7 @@ In case of name collisions, the following precedence order is used (from highest
 
 For example, if the content and tile both have a `level` property, the content property value is used. The implicit tile coordinate level is not used.
 
-Template variables are substituted with property values stores in the [subtree](#subtrees). The fully resolved values are used, i.e. after [`noData`/`default` substitution](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#required-properties-no-data-values-and-default-values) and [`normalized`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#normalized-values) and [`offset` and `scale`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#offset-and-scale) transformations have been applied.
+Template variables are substituted with property values stored in the [subtree](#subtrees). The fully resolved values are used, i.e. after [`noData`/`default` substitution](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#required-properties-no-data-values-and-default-values) and [`normalized`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#normalized-values) and [`offset` and `scale`](https://github.com/CesiumGS/3d-tiles/blob/main/specification/Metadata/README.adoc#offset-and-scale) transformations have been applied.
 
 The following restrictions apply:
 
@@ -187,7 +187,7 @@ The following restrictions apply:
 
 For `ENUM` properties, the enumeration's `name` is used instead of its integer value.
 
-The resolved URI must be a valid [URI](https://github.com/KhronosGroup/glTF/blob/draft-2.1/specification/2.1/Specification.adoc#28-uris), e.g. string property values cannot have spaces or other restricted characters.
+The resolved URI must be a valid [URI](https://github.com/KhronosGroup/glTF/blob/draft-2.1/specification/2.1/Specification.adoc#uris), e.g. string property values cannot have spaces or other restricted characters.
 
 ## Subtrees
 
