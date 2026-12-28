@@ -7,7 +7,7 @@
     "$ref": "glTFProperty.schema.json",
     "properties": {
         "boundingVolume": {
-            "$ref": "boundingVolume.schema.json",
+            "$ref": "node.boundingVolume.schema.json",
             "description": "The content bounding volume."
         }
     }
