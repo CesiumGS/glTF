@@ -8,16 +8,12 @@
         "horizonOcclusionPoint": {
             "type": "array",
             "items": {
-                "type": "number",
-                "minimum": -1.0,
-                "maximum": 1.0
+                "type": "number"
             },
             "description": "The horizon occlusion point expressed in an ellipsoid-scaled fixed frame. If this point is below the horizon, the entire tile is below the horizon.",
             "minItems": 3,
             "maxItems": 3
         }
     },
-    "required": [
-        "horizonOcclusionPoint"
-    ]
+    "required": ["horizonOcclusionPoint"]
 }
