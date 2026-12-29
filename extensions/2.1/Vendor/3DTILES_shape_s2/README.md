@@ -453,7 +453,7 @@ The following example illustrates usage of `3DTILES_shape_s2` with [`3DTILES_imp
           "subtreeLevels": 4,
           "availableLevels": 8,
           "contentUri": "content/{level}/{x}/{y}.glb",
-          "subtreeUri": "subtrees/{level}/{x}/{y}.subtree"
+          "subtreeUri": "subtrees/{level}/{x}/{y}.subtree.glb"
         }
       }
     }
@@ -467,17 +467,17 @@ This extension defines the following [subtree tile attribute semantics](../3DTIL
 
 |Attribute Semantic|Accessor Type|Component Type|Description|
 |---|---|---|---|
-|`"TILE_BOUNDING_S2_CELL"`|`"SCALAR"`|`5135` (UNSIGNED INT64)|The bounding volume of the tile, expressed as an [S2 Cell ID](#cell-ids) using the 64-bit representation instead of the hexadecimal representation.|
-|`"TILE_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The minimum height of the tile above (or below) the ellipsoid.|
-|`"TILE_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The maximum height of the tile above (or below) the ellipsoid.|
+|`"TILE_BOUNDING_S2_CELL"`|`"SCALAR"`|`5135` (uint64)|The bounding volume of the tile, expressed as an [S2 Cell ID](#cell-ids) using the 64-bit representation instead of the hexadecimal representation.|
+|`"TILE_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The minimum height of the tile above (or below) the ellipsoid.|
+|`"TILE_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The maximum height of the tile above (or below) the ellipsoid.|
 
 This extension defines the following [subtree content attribute semantics](../3DTILES_subtree/README.md#content-attributes):
 
 |Attribute Semantic|Accessor Type|Component Type|Description|
 |---|---|---|---|
-|`"CONTENT_BOUNDING_S2_CELL"`|`"SCALAR"`|`5135` (UNSIGNED INT64)|The bounding volume of the content, expressed as an [S2 Cell ID](#cell-ids) using the 64-bit representation instead of the hexadecimal representation.|
-|`"CONTENT_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The minimum height of the content above (or below) the ellipsoid.|
-|`"CONTENT_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The maximum height of the content above (or below) the ellipsoid.|
+|`"CONTENT_BOUNDING_S2_CELL"`|`"SCALAR"`|`5135` (uint64)|The bounding volume of the content, expressed as an [S2 Cell ID](#cell-ids) using the 64-bit representation instead of the hexadecimal representation.|
+|`"CONTENT_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The minimum height of the content above (or below) the ellipsoid.|
+|`"CONTENT_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The maximum height of the content above (or below) the ellipsoid.|
 
 ## Schema
 

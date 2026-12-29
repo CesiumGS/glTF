@@ -11,16 +11,12 @@
         },
         "minimumHeight": {
             "type": "number",
-            "description": "The minimum height of the tile, specified in meters above (or below) the WGS84 ellipsoid."
+            "description": "The minimum height of the shape, specified in meters above (or below) the ellipsoid."
         },
         "maximumHeight": {
             "type": "number",
-            "description": "The maximum height of the tile, specified in meters above (or below) the WGS84 ellipsoid."
+            "description": "The maximum height of the shape, specified in meters above (or below) the ellipsoid."
         }
     },
-    "required": [
-        "token",
-        "minimumHeight",
-        "maximumHeight"
-    ]
+    "required": [ "token", "minimumHeight", "maximumHeight" ]
 }
