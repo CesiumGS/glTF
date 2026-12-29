@@ -50,14 +50,14 @@ This extension allows nodes to represent volumetric (voxel) data via attributes.
         "box": {
           "size": [1.0, 1.0, 1.0]
         }
-      },
+      }
   ],
   "accessors": [
     {
       "bufferView": 0,
       "byteOffset": 0,
       "componentType": 5126,
-      "count": 24,
+      "count": 512,
       "type": "SCALAR"
     }
   ],
@@ -204,14 +204,16 @@ For instance, if an attribute references the following accessors...
 "accessors": [
   {
     "type": "SCALAR",
-    "componentType": 5122, // SHORT
+    "componentType": 5122, // snorm16
     "normalized": true
+    // ...
   },
   {
     "type": "VEC3",
-    "componentType": 5126, // FLOAT
+    "componentType": 5126, // float32
+    // ...
   },
-  // ....
+  // ...
 ]
 ```
 
@@ -299,7 +301,7 @@ This extension may be paired with the `EXT_structural_metadata` extension to con
 }
 ```
 
-`EXT_structural_metadata` may also specify a `noData` value for a property attribute property. If `EXT_voxels` contains an entry in `noData` for the same attribute, the values **SHOULD** match betwen the two extensions.
+`EXT_structural_metadata` may also specify a `noData` value for a property attribute property. If `EXT_voxels` contains an entry in `noData` for the same attribute, the values **SHOULD** match between the two extensions.
 
 ## Schema
 
