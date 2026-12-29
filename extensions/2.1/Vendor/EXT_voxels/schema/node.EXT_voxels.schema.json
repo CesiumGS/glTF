@@ -8,7 +8,7 @@
     "properties": {
         "dimensions": {
             "type": "array",
-            "description": "Dimensions of the voxel grid. The values are interpreted with respect to the shape indicated by `shape`.",
+            "description": "Dimensions of the voxel grid. The values are interpreted with respect to the shape indicated by the node's `boundingVolume.shape`.",
             "items": {
                 "type": "integer",
                 "minimum": 1
@@ -18,7 +18,7 @@
         },
         "padding": {
             "description": "The optional padding of the voxels.",
-            "$ref": "padding.schema.json"
+            "$ref": "EXT_voxels.padding.schema.json"
         },
         "attributes": {
             "type": "object",
@@ -43,8 +43,5 @@
             }
         }
     },
-    "required": [
-        "dimensions",
-        "attributes"
-    ]
+    "required": [ "dimensions", "attributes" ]
 }
