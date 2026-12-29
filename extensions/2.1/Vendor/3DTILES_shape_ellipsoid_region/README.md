@@ -55,7 +55,7 @@ An ellipsoid region shape is defined by adding the `3DTILES_shape_ellipsoid_regi
 
 #### Height
 
-The minimum and maximum height of the region relative to the ellipsoid's surface is defined by the `minimumHeight` and `maximumHeight` properties. These represent the height in meters referenced to the surface. Negative values are below the surface, and positive values are above the service.
+The minimum and maximum height of the region relative to the ellipsoid's surface is defined by the `minimumHeight` and `maximumHeight` properties. These represent the height in meters referenced to the surface. Negative values are below the surface, and positive values are above the surface.
 
 The height values must satisfy the condition $height_{min} \leqslant height_{max}$.
 
@@ -149,17 +149,17 @@ This extension defines the following [subtree tile attribute semantics](../3DTIL
 
 |Attribute Semantic|Accessor Type|Component Type|Description|
 |---|---|---|---|
-|`"TILE_BOUNDING_REGION"`|`"VEC4"`|`5130` (DOUBLE)|The bounding region of the tile, in the order `(minimum longitude, minimum latitude, maximum longitude, maximum latitude)`.|
-|`"TILE_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The minimum height of the tile above (or below) the ellipsoid.|
-|`"TILE_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The maximum height of the tile above (or below) the ellipsoid.|
+|`"TILE_BOUNDING_REGION"`|`"VEC4"`|`5130` (float64)|The bounding region of the tile, in the order `(minimum longitude, minimum latitude, maximum longitude, maximum latitude)`.|
+|`"TILE_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The minimum height of the tile above (or below) the ellipsoid.|
+|`"TILE_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The maximum height of the tile above (or below) the ellipsoid.|
 
 This extension defines the following [subtree content attribute semantics](../3DTILES_subtree/README.md#content-attributes):
 
 |Attribute Semantic|Accessor Type|Component Type|Description|
 |---|---|---|---|
-|`"CONTENT_BOUNDING_REGION"`|`"VEC4"`|`5130` (DOUBLE)|The bounding region of the content, in the order `(minimum longitude, minimum latitude, maximum longitude, maximum latitude)`.|
-|`"CONTENT_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The minimum height of the content above (or below) the ellipsoid.|
-|`"CONTENT_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (DOUBLE)|The maximum height of the content above (or below) the ellipsoid.|
+|`"CONTENT_BOUNDING_REGION"`|`"VEC4"`|`5130` (float64)|The bounding region of the content, in the order `(minimum longitude, minimum latitude, maximum longitude, maximum latitude)`.|
+|`"CONTENT_MINIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The minimum height of the content above (or below) the ellipsoid.|
+|`"CONTENT_MAXIMUM_HEIGHT"`|`"SCALAR"`|`5130` (float64)|The maximum height of the content above (or below) the ellipsoid.|
 
 ## Schema
 
