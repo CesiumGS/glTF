@@ -10,6 +10,9 @@ SPDX-License-Identifier: CC-BY-4.0
 
 - Sean Lilley, Cesium
 - Andreas Plesch, Earthstruct
+- Marco Hutter, Cesium
+- Adam Morris, Cesium
+- Safwat Halaby
 
 ## Status
 
@@ -40,13 +43,19 @@ This extension georeferences a node to the provided geographic coordinates.
 }
 ```
 
-`longitude` and `latitude` are specified in degrees. `height` above (or below) the ellipsoid is specified in meters.
+`longitude` and `latitude` are specified in degrees, and `height` is specified in meters above (or below) the ellipsoid.
 
-The extension is most useful when implementations use it to apply an additional transform on the node (see [Transformation Order](./README.md#transformation-order)). In this case local coordinates will be transformed to geocentric (planetocentric) coordinates.
+By default, `longitude`, `latitude`, and `height` are specified in the WGS84 geographic coordinate reference system ([EPSG:4979](https://epsg.org/crs_4979/WGS-84.html)), and the resulting global coordinate reference system is WGS84 ECEF ([EPSG:4978](https://epsg.org/crs_4978/WGS-84.html)).
 
-This extension uses WGS84 ([EPSG:4979](https://epsg.org/crs_4979/WGS-84.html)) as the default coordinate reference system. A different coordinate reference system may be specified with [`EXT_geospatial_crs`](../EXT_geospatial_crs/README.md). In this case the longitude, latitude, and height values are geographic coordinates on the provided ellipsoid instead of the WGS84 ellipsoid.
+An alternative coordinate reference system may be defined for the asset using the [`EXT_geospatial_crs`](../EXT_geospatial_crs/README.md) extension. In that case, `longitude`, `latitude`, and `height` are geographic coordinates on the ellipsoid of the provided coordinate reference system instead of the WGS84 ellipsoid, and the node's local coordinates are transformed into that coordinate reference system.
 
-The extension georeferences a node by attaching the local coordinate origin to the provided geospatial location by a translation. The extension also adjusts the orientation of the node. It will set the orientation by a rotation around the local origin to align the local coordinate system axes with the tangent plane on the selected ellipsoid at the specified location (see figure). The tangent plane uses the [geodetic normal](https://github.com/CesiumGS/community/blob/main/GeospatialGuide/README.md#whats-the-difference-between-geocentric-and-geodetic-latitude), not the geocentric normal.
+> [!WARNING]
+>
+> When used in a 3D Tiles 2.0 compliant tileset, the coordinate system provided by [`EXT_geospatial_crs`](../EXT_geospatial_crs/README.md) **MUST** be a geocentric (planetocentric) coordinate system. See the section titled [Coordinate Reference System](../3DTILES_tileset/README.md#coordinate-reference-system-crs) in the [`3DTILES_tileset`](../3DTILES_tileset/README.md) extension for more information.
+
+The extension is most useful when implementations use it to apply an additional transform on the node (see [Transformation Order](./README.md#transformation-order)). Applying this transform converts the node's local coordinates into the global coordinate reference system.
+
+This transform georeferences a node by attaching the local coordinate origin to the provided geospatial location by a translation, and rotating around the local origin to align the local coordinate system axes with the tangent plane on the selected ellipsoid at the specified location (see figure). The tangent plane uses the [geodetic normal](https://github.com/CesiumGS/community/blob/main/GeospatialGuide/README.md#whats-the-difference-between-geocentric-and-geodetic-latitude), not the geocentric normal.
 
 This extension applies a rotation which has the following results:
 
@@ -59,11 +68,15 @@ This extension applies a rotation which has the following results:
 
 ## Transformation Order
 
-The georeference transform is applied **after** the node transform.
+The georeference transform is applied **after** the node's glTF transform (`translation`, `rotation`, `scale`, or `matrix`).
 
-In this example the node has a local 20° heading that is applied before the georeference transform. The heading is converted into a rotation quaternion about the local y (up) axis in the example.
+> [!NOTE]
+>
+> `EXT_georeference` is intended to transform a node from a local coordinate system into the global coordinate system. Nesting `EXT_georeference` on a descendant of an already georeferenced node (including across external assets) is not meaningful.
 
-### Node without 20° heading
+In the following example, the node has a local 20° heading encoded in its glTF `rotation` property that is applied before the georeference transform.
+
+### Example: Node without 20° heading
 
 > ![](./figures/plane.jpg)
 >
@@ -83,7 +96,7 @@ In this example the node has a local 20° heading that is applied before the geo
 ```
 
 
-### Node with 20° heading
+### Example: Node with 20° heading
 
 > ![](./figures/plane-heading.jpg)
 >
