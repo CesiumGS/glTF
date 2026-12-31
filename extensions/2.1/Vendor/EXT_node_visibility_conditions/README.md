@@ -11,6 +11,7 @@ SPDX-License-Identifier: CC-BY-4.0
 - Marco Hutter, Cesium
 - Sean Lilley, Cesium
 - Björn Blissing, Vantor
+- Adam Morris, Cesium
 
 ## Status
 
