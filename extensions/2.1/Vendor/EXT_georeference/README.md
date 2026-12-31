@@ -72,7 +72,7 @@ The georeference transform is applied **after** the node's glTF transform (`tran
 
 > [!NOTE]
 >
-> `EXT_georeference` is intended to transform a node from a local coordinate system into the global coordinate system. Nesting `EXT_georeference` on a descendant of an already georeferenced node (including across external assets) is not meaningful.
+> `EXT_georeference` is intended to transform a node from a local coordinate system into the global coordinate system. Nesting `EXT_georeference` on a descendant of an already georeferenced node (including across external assets) is not meaningful, and implementations are free to ignore nested `EXT_georeference` declarations.
 
 In the following example, the node has a local 20° heading encoded in its glTF `rotation` property that is applied before the georeference transform.
 
