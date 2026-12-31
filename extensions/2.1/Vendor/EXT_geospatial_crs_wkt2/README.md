@@ -10,6 +10,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 - Sean Lilley, Cesium
 - Tamrat Belayneh, ESRI
+- Adam Morris, Cesium
 
 ## Status
 

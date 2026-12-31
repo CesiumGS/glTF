@@ -12,6 +12,7 @@ SPDX-License-Identifier: CC-BY-4.0
 - Don McCurdy, Cesium
 - Björn Blissing, Vantor
 - Tamrat Belayneh, ESRI
+- Adam Morris, Cesium
 
 ## Status
 
@@ -27,7 +28,7 @@ This extension is optional, meaning it should be placed in the glTF root's `exte
 
 ## Overview
 
-Assets with this extension are declared to have been authored for geospecific usage, with a particular coordinate reference system (CRS) that overrides the [coordinate system](https://www.khronos.org/registry/glTF/specs/2.0/glTF-2.0.html#coordinate-system-and-units) of the base glTF specification.
+Assets with this extension are declared to have been authored for geospecific usage, with a particular coordinate reference system (CRS) that overrides the [coordinate system](https://github.com/KhronosGroup/glTF/blob/draft-2.1/specification/2.1/Specification.adoc#36-coordinate-system-and-units) of the base glTF specification.
 
 A CRS may be one of the following types:
 
@@ -38,9 +39,9 @@ A CRS may be one of the following types:
 - **Local** - local Cartesian coordinates - x, y, z
 
 
-For example, an asset may declare a projected CRS that is +X east, +Y north, +Z up and U.S. Survey Feet. This overrides the default glTF coordinate system of -X right, +Y up, +Z forward, and meters.
+For example, an asset may declare a projected CRS that is +X east, +Y north, +Z up and U.S. Survey Feet. This overrides the default glTF coordinate system of +X left, +Y up, +Z front, and meters.
 
-There are several standard formats used to define coordinate reference systems. This extension doesn't adhere to a specific format,  instead defines a `"format"` property whose value **MUST** be defined by additional extensions:
+There are several standard formats used to define coordinate reference systems. This extension doesn't adhere to a specific format, instead defines a `"format"` property whose value **MUST** be defined by additional extensions:
 
 - [EXT_geospatial_crs_wkid](../EXT_geospatial_crs_wkid/README.md) - Well-Known ID, commonly used to represent EPSG codes. Defines format `"wkid"`.
 - [EXT_geospatial_crs_wkt2](../EXT_geospatial_crs_wkt2/README.md) - Well-Known Text version 2. Defines format `"wkt2"`.
@@ -85,6 +86,7 @@ The following example shows an asset defined in UTM Zone 11N coordinates using `
       }
     }
   }
+}
 ```
 
 ## Schema

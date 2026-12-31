@@ -11,6 +11,7 @@ SPDX-License-Identifier: CC-BY-4.0
 - Sean Lilley, Cesium
 - Björn Blissing, Vantor
 - Tamrat Belayneh, ESRI
+- Adam Morris, Cesium
 
 ## Status
 
@@ -99,6 +100,7 @@ An asset defined with a horizontal CRS (UTM Zone 11N) and vertical CRS (NAVD 88)
       }
     }
   }
+}
 ```
 
 ## Schema
