@@ -12,6 +12,7 @@ SPDX-License-Identifier: CC-BY-4.0
 - Ian Lilley, Cesium
 - Janine Liu, Cesium
 - Jeshurun Hembd, Cesium
+- Adam Morris, Cesium
 
 ## Status
 
@@ -35,7 +36,7 @@ This extension defines a structure for volumetric data (voxels) in 3D Tiles.
 
 - The tileset's root tile **MUST** use [`3DTILES_implicit_tiling`](../3DTILES_implicit_tiling/README.md).
 - Each tile content **MUST** have a single node with the [`EXT_voxels`](../EXT_voxels/README.md) extension.
-- The shape defined in each tile's `EXT_voxels` extension **MUST** be equivalent to the implicitly derived bounding volume.
+- The shape defined in each tile content's `node.boundingVolume.shape` property **MUST** be equivalent to the implicitly derived bounding volume.
 - Each tile's `EXT_voxels` extension **MUST** associate its attribute data with metadata definitions using [`EXT_structural_metadata`](../../../2.0/Vendor/EXT_structural_metadata).
 
 ### Dimensions

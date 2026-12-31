@@ -19,15 +19,12 @@
         },
         "padding": {
             "description": "The optional padding of the voxels.",
-            "$ref": "padding.schema.json"
+            "$ref": "3DTILES_tileset_voxels.padding.schema.json"
         },
         "class": {
             "type": "string",
             "description": "The class that property values conform to. The value shall be a class ID declared in the `classes` dictionary."
         }
     },
-    "required": [
-        "dimensions",
-        "class"
-    ]
+    "required": [ "dimensions", "class" ]
 }
