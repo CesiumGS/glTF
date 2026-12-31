@@ -54,7 +54,7 @@ Working from the definition above, this extension proposes a mechanism for encod
 
 ## Extending 3D Tiles content
 
-A glTF tileset may be extended with `3DTILES_tileset_vectors`. This asset **MUST** also declare the [3DTILES_tileset](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/3DTILES_tileset) extension. Including this extension in a tileset's top-level `extensions` object indicates that all geometry in the asset ****SHOULD**** be interpreted as vector data. The tileset **MUST** not contain non-vector geometry, with the exception of referenced [external tilesets](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/3DTILES_tileset#external-tileset).
+A glTF tileset may be extended with `3DTILES_tileset_vectors`. This asset **MUST** also declare the [3DTILES_tileset](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/3DTILES_tileset) extension. Including this extension in a tileset's top-level `extensions` object indicates that all geometry in the asset **SHOULD** be interpreted as vector data. The tileset **MUST NOT** contain non-vector geometry, with the exception of referenced [external tilesets](https://github.com/CesiumGS/glTF/tree/3d-tiles-2.0/extensions/2.1/Vendor/3DTILES_tileset#external-tilesets).
 
 > [!NOTE]
 > Referenced external tilesets do not inherit this vector data designation.
@@ -84,21 +84,27 @@ A glTF tileset may be extended with `3DTILES_tileset_vectors`. This asset **MUST
 }
 ```
 
-Interpretation of glTF content as particular vector types is explained further in the following sections. See [points](#points), [polylines](#polylines), and [polygons](#polygons).
+Interpretation of glTF content as particular vector types is explained further in the [vector topologies](#vector-topologies) section.
 
 Requirements for bounding volumes on glTF vector content may differ from other 3D Tiles content types. See [Bounding volumes and clipping](#bounding-volumes-and-clipping).
 
-## Points
+## Vector topologies
 
-glTF mesh primitives having `primitive.mode = 0` ("POINTS") **SHOULD** be interpreted as vector point topologies. Authoring tools **SHOULD** encode multiple point features within the same glTF mesh primitive, to improve file size and rendering efficiency.
+Vector data **SHOULD** use glTF mesh primitives with point list, line strip, or triangle list topology types. Authoring tools **SHOULD** encode multiple features within the same glTF mesh primitive to improve file size and rendering efficiency.
 
-## Polylines
+Vector point data using the point list topology (`primitive.mode = 0`) **SHOULD** be interpreted as using a vector point topology.
 
-glTF mesh primitives having `primitive.mode = 3` ("LINE_STRIP") **SHOULD** be interpreted as vector polyline topologies. Authoring tools **SHOULD** encode multiple polyline features within the same glTF mesh primitive, separated by primitive restart values using `KHR_mesh_primitive_restart`, to improve file size and rendering efficiency.
+Vector polyline data using the line strip topology (`primitive.mode = 3`) **SHOULD** be interpreted as using a vector polyline topology. Authoring tools **SHOULD** use [KHR_mesh_primitive_restart](https://github.com/CesiumGS/glTF/blob/donmccurdy/KHR_mesh_primitive_restart/extensions/2.0/Khronos/KHR_mesh_primitive_restart/README.md) to separate features when encoding multiple polyline features within a glTF mesh primitive to further improve file size and rendering efficiency.
 
-## Polygons
+Vector polygon data using the triangle list topology (`primitive.mode = 4`) **MUST** use extension [`EXT_mesh_polygon`](https://github.com/KhronosGroup/glTF/pull/2570) and **SHOULD** be interpreted as vector polygon topologies.
 
-glTF mesh primitives in drawing mode `primitive.mode = 4` ("TRIANGLES"), using extension [`EXT_mesh_polygon`](https://github.com/KhronosGroup/glTF/pull/2570) **SHOULD** be interpreted as vector polygon topologies. Authoring tools **SHOULD** encode multiple polygon features within the same glTF mesh primitive, to improve file size and rendering efficiency.
+The table below summarizes these vector topology mappings:
+
+| Topology | `primitive.mode` | Required Extensions |
+|---|---|---|
+| Point | `0` (Point List) | None |
+| Polyline | `3` (Line Strip) | `KHR_mesh_primitive_restart` |
+| Polygon | `4` (Triangle List) | [`EXT_mesh_polygon`](https://github.com/KhronosGroup/glTF/pull/2570) |
 
 ## Bounding volumes and clipping
 
@@ -108,7 +114,7 @@ When the `3DTILES_tileset_vectors` extension is attached to a tileset, a boolean
 {
   "extensionsUsed": ["3DTILES_tileset", "3DTILES_tileset_vectors"],
   "extensionsRequired": ["3DTILES_tileset"],
-  ...snip...
+  ...
   "extensions": {
     "3DTILES_tileset": {
       "geometricError": 500.0
@@ -126,9 +132,9 @@ Client implementations **SHOULD** visually "clip" this content at the limits of 
 
 The buffer region is provided to mitigate seams and discontinuities at tile boundaries. For polylines and polygons crossing tile boundaries and rendered with certain visual styles — particularly "wide" lines or outlines — display in tile A may be affected by the continuation of the same geometry a short distance ("buffer") into tile B. By clipping precisely at the tile boundary, sections of the geometry in tile B may still influence display within tile A, without duplicate rendering and/or z-fighting in tile B.
 
-> ![](./figures/vector_tiles_and_contents.png)
+[](./figures/vector_tiles_and_contents.png)
 >
-> Geometry crossing tile boundaries should be visually clip the content at the limits of the node's bounding volume.
+> Geometry crossing tile boundaries should visually clip the content at the limits of the node's bounding volume.
 
 
 > [!NOTE]
