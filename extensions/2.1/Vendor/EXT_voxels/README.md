@@ -13,6 +13,7 @@ SPDX-License-Identifier: CC-BY-4.0
 - Ian Lilley, Cesium
 - Sean Lilley, Cesium
 - Daniel Krupka, Cesium
+- Adam Morris, Cesium
 
 ## Status
 

@@ -12,6 +12,7 @@ SPDX-License-Identifier: CC-BY-4.0
 - Ian Lilley, Cesium
 - Janine Liu, Cesium
 - Jeshurun Hembd, Cesium
+- Adam Morris, Cesium
 
 ## Status
 
