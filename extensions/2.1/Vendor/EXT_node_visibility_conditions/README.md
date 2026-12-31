@@ -95,7 +95,7 @@ The following example is a glTF asset that uses the extension to define the cond
 }
 ```
 
-The top-level extension object defines the `dimensions` for the conditions. These are given as an array of pairs that maps the `name` of the condition to the `domain`, which is an array containing all possible values for the condition variables.
+The top-level extension object defines the `dimensions` for the conditions. These are given as an array of objects. Each object maps the `name` of the condition to the `domain`, which is an array containing all possible values for the condition variables.
 
 The `EXT_node_visibility_conditions` object that is associated with the `KHR_node_visibility` object of the only node defines the set of conditions based on which the `visible` flag of the `KHR_node_visibility` extension object should be `true` or `false`.
 
