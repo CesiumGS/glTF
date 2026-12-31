@@ -100,7 +100,7 @@ In this example the node has a local 20° heading that is applied before the geo
     }
   },
   "rotation": [0, -0.173648, 0, 0.984807],
-  "mesh": 0,
+  "mesh": 0
 }
 ```
 
