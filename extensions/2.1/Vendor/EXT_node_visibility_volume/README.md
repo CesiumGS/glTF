@@ -31,29 +31,29 @@ Implementations that do not support this extension (but only the `KHR_node_visib
 
 ## Overview
 
-This extension adds support for a visibility bounding volume for `EXT_node_visibility`. The visibility bounding volume allows a node's `visible` flag to be set to `true` when a viewer's camera origin point is within the bounding volume.
+This extension adds support for a visibility bounding volume for `KHR_node_visibility`. The visibility bounding volume allows a node's `visible` flag to be set to `true` when a viewer's camera origin point is within the bounding volume.
 
 ## Extending the visibility extension
 
-The `KHR_node_visibility` extension is associated with a node, and defines the `visible` flag that indicates whether a node and all its descendants are visible. `EXT_node_visibility_volume` extends this extension by allowing a bounding volume to be associated to the visibility object. This bounding volume fits the same rules and criteria for node bounding volumes as defined in [§3.5.4. of the glTF 2.1 specification](/specification/2.1/Specification.adoc).
+The `KHR_node_visibility` extension is associated with a node, and defines the `visible` flag that indicates whether a node and all its descendants are visible. `EXT_node_visibility_volume` extends this extension by allowing a bounding volume to be associated to the visibility object. This bounding volume fits the same rules and criteria for node bounding volumes as defined in [§3.7.5. of the glTF 2.1 specification](/specification/2.1/Specification.adoc#bounding-volumes).
 
 The following example is a glTF asset that uses the extension to define a visibility bounding volume:
 
 ```json
 {
   "asset": {
-    "version": 2.1,
+    "version": "2.1"
   },
   "files": [
     {
       "mimeType": "model/gltf-binary",
-      "uri": "example.glb",
-    },
+      "uri": "example.glb"
+    }
   ],
   "externalAssets": [
     {
-      "file": 0,
-    },
+      "file": 0
+    }
   ],
   "shapes": [
     {
@@ -75,17 +75,17 @@ The following example is a glTF asset that uses the extension to define a visibi
                 "shape": 0
               }
             }
-          },
-        },
-      },
-    },
+          }
+        }
+      }
+    }
   ],
   "scene": 0,
-  "scenes": [{ "nodes": [0] }],
+  "scenes": [{ "nodes": [0] }]
 }
 ```
 
-The `EXT_node_visibility_volume` object that is associated with `KHR_node_visibility` object of the only node defines the bounding volume who's extents are used to determine if the node and it's hierarchy is visible.
+The `EXT_node_visibility_volume` object that is associated with `KHR_node_visibility` object of the only node defines the bounding volume whose extents are used to determine if the node and it's hierarchy is visible.
 
 ## Runtime Behavior
 
